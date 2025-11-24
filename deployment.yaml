@@ -1,0 +1,74 @@
+# --- .NET API Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnet-api-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dotnet-api
+  template:
+    metadata:
+      labels:
+        app: dotnet-api
+    spec:
+      containers:
+      - name: dotnet-api
+        image: dotnet-api:latest # Use the image we built
+        imagePullPolicy: IfNotPresent # Important for local images
+        ports:
+        - containerPort: 8080
+
+---
+# --- .NET API Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dotnet-api-service
+spec:
+  selector:
+    app: dotnet-api
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+  type: ClusterIP # Only expose within the cluster
+
+---
+# --- Angular UI Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: angular-ui-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: angular-ui
+  template:
+    metadata:
+      labels:
+        app: angular-ui
+    spec:
+      containers:
+      - name: angular-ui
+        image: angular-ui:latest # Use the image we built
+        imagePullPolicy: IfNotPresent # Important for local images
+        ports:
+        - containerPort: 80
+
+---
+# --- Angular UI Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: angular-ui-service
+spec:
+  selector:
+    app: angular-ui
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: NodePort # Expose outside the cluster

@@ -1,0 +1,36 @@
+#application-container {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.wrapper-players {
+    height: 500px;
+    width: 500px;
+    border: 1px solid grey;
+    border-radius: 5px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 60px 1fr;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.select-players {
+    mat-form-field {
+        width: 100%;
+    }
+    width: 100%;
+}
+
+
+.player-card {
+    width: 100%;
+    height: 100%;
+    background-color: yellow;
+}
