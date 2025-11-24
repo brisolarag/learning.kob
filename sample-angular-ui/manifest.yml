@@ -1,0 +1,38 @@
+# 1. DEPLOYMENT: Garante que os Pods rodem
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: angular-ui-deployment
+  labels:
+    app: angular-ui
+spec:
+  replicas: 1 
+  selector:
+    matchLabels:
+      app: angular-ui
+  template:
+    metadata:
+      labels:
+        app: angular-ui
+    spec:
+      containers:
+      - name: angular-ui-container
+        image: sample-angular-ui:latest # Imagem construída com Nginx
+        ports:
+        - containerPort: 80 # Porta padrão do Nginx, exposta no Dockerfile
+
+---
+
+# 2. SERVICE: Expõe o Deployment
+apiVersion: v1
+kind: Service
+metadata:
+  name: angular-ui-service
+spec:
+  selector:
+    app: angular-ui
+  ports:
+    - protocol: TCP
+      port: 80 # Porta que o Service escuta
+      targetPort: 80 # Porta do Nginx
+  type: LoadBalancer # Tipo que permite expor o Service (Kind simula um LoadBalancer)
